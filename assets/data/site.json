@@ -1,0 +1,60 @@
+{
+  "name": "Caner Ciboglu",
+  "initials": "CC",
+  "role": "Student & Software Developer",
+  "navigation": {
+    "home": "Home",
+    "projects": "Projects"
+  },
+  "hero": {
+    "headline": "Student & Developer."
+  },
+  "profile": {
+    "heading": "Profile",
+    "headline": "Apps, strategy games and AI.",
+    "description": "I am a master’s student in Robotics, Cognition, Intelligence at TUM with experience on software development and AI.",
+    "facts": [
+      {
+        "label": "Languages",
+        "value": "Python, TypeScript, SQL, Dart, Swift"
+      },
+      {
+        "label": "Frameworks",
+        "value": "PyTorch, Flutter, React, Appium, Git"
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Contact",
+    "headline": "Find me online.",
+    "description": "Check out my profile, code or AI models."
+  },
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/cciboglu"
+    },
+    {
+      "label": "XING",
+      "url": "https://www.xing.com/profile/CanerOzan_Ciboglu"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/cciboglu"
+    },
+    {
+      "label": "Hugging Face",
+      "url": "https://huggingface.co/cciboglu"
+    }
+  ],
+  "pages": {
+    "projects": {
+      "title": "Projects",
+      "description": "Explore selected projects."
+    },
+    "detail": {
+      "title": "Project",
+      "backLabel": "All Projects"
+    }
+  }
+}

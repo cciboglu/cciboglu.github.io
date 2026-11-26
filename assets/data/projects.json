@@ -1,0 +1,151 @@
+[
+  {
+    "id": "news-viewer",
+    "title": "News Viewer",
+    "type": "App",
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "cardSummary": "Customizable RSS news reader with podcast player and text-to-speech for Android & iOS.",
+    "intro": "News Viewer is a mobile RSS news reader and podcast app for Android and iOS:",
+    "features": [
+      {
+        "text": "A personalized news feed."
+      },
+      {
+        "text": "Add, edit and manage custom RSS feeds."
+      },
+      {
+        "text": "Follow sources and save articles for later."
+      },
+      {
+        "text": "Read articles directly in the built-in WebView."
+      },
+      {
+        "text": "Text-to-speech playback for articles."
+      },
+      {
+        "text": "Integrated podcast player."
+      }
+    ],
+    "images": [
+      "assets/projects/news_viewer_screenshot_1.png",
+      "assets/projects/news_viewer_screenshot_2.png",
+      "assets/projects/news_viewer_screenshot_3.png"
+    ],
+    "technologies": [
+      "Flutter",
+      "Dart",
+      "SQLite"
+    ],
+    "links": []
+  },
+  {
+    "id": "cardbox",
+    "title": "CardBox",
+    "type": "App",
+    "platforms": [
+      "Android",
+      "iOS"
+    ],
+    "cardSummary": "A flashcard app with Leitner and SM-2 algorithms and two card types.",
+    "intro": "CardBox is a mobile flashcard app with scientifically grounded spaced-repetition algorithms.",
+    "features": [
+      {
+        "text": "Organize and configure flashcards in custom boxes."
+      },
+      {
+        "text": "Create Classic flip cards or quiz cards."
+      },
+      {
+        "text": "Choose per deck between the level-based Leitner system and the SM-2 algorithm."
+      },
+      {
+        "text": "Support for images, LaTeX math formulas and syntax highlighting for code."
+      }
+    ],
+    "images": [
+      "assets/projects/cardbox_screenshot_1.png",
+      "assets/projects/cardbox_screenshot_2.png",
+      "assets/projects/cardbox_screenshot_3.png",
+      "assets/projects/cardbox_screenshot_4.png",
+      "assets/projects/cardbox_screenshot_5.png"
+    ],
+    "technologies": [
+      "Flutter",
+      "Dart",
+      "SQLite"
+    ],
+    "links": []
+  },
+  {
+    "id": "airline-tycoon",
+    "title": "Airline Tycoon",
+    "type": "Strategy Game",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "cardSummary": "Airline business simulation for desktop – from your first aircraft to an aviation group.",
+    "intro": "Build your own airline from the ground up and guide it through a dynamic market environment:",
+    "features": [
+      {
+        "title": "Fleet & Route Management",
+        "text": "Buy or lease aircraft and build a profitable route network."
+      },
+      {
+        "title": "Staff & Unions",
+        "text": "Hire and train flight crew."
+      },
+      {
+        "title": "Corporate Structure & Infrastructure",
+        "text": "Holding company setup, subsidiaries, mergers & acquisitions."
+      }
+    ],
+    "images": [],
+    "technologies": [
+      "JavaScript",
+      "React",
+      "Electron",
+      "Vite",
+      "Three.js"
+    ],
+    "links": []
+  },
+  {
+    "id": "cocktailapp",
+    "title": "Cocktail App",
+    "type": "App",
+    "platforms": [
+      "Android",
+      "iOS",
+      "Web"
+    ],
+    "cardSummary": "Cocktail app for beginners with 79 classics, guided mixing mode and learning path.",
+    "intro": "This app guides beginners step by step through mixing cocktails:",
+    "features": [
+      {
+        "text": "Recipe catalog with 79 cocktails."
+      },
+      {
+        "text": "Guided full-screen mixing mode."
+      },
+      {
+        "text": "Logbook with a 5-stage learning path."
+      }
+    ],
+    "images": [
+      "assets/projects/cocktailapp_screenshot_1.png",
+      "assets/projects/cocktailapp_screenshot_2.png",
+      "assets/projects/cocktailapp_screenshot_3.png"
+    ],
+    "technologies": [
+      "TypeScript",
+      "React Native",
+      "Expo"
+    ],
+    "links": []
+  }
+]
