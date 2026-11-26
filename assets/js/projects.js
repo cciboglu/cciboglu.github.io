@@ -18,74 +18,17 @@
         return node;
     }
 
-    function appendFormattedText(parent, text) {
-        const boldPattern = /\*\*([^*]+)\*\*/g;
-        let lastIndex = 0;
-        let match;
-
-        while ((match = boldPattern.exec(text)) !== null) {
-            if (match.index > lastIndex) {
-                parent.append(document.createTextNode(text.slice(lastIndex, match.index)));
+    function renderFeatureList(features) {
+        const list = element("ul", "project-description-list");
+        for (const feature of features) {
+            const item = element("li");
+            if (feature.title) {
+                item.append(element("strong", "", `${feature.title}:`), " ");
             }
-            parent.append(element("strong", "", match[1]));
-            lastIndex = boldPattern.lastIndex;
+            item.append(feature.text);
+            list.append(item);
         }
-
-        if (lastIndex < text.length) {
-            parent.append(document.createTextNode(text.slice(lastIndex)));
-        }
-    }
-
-    function renderDescription(text) {
-        const fragment = document.createDocumentFragment();
-        const lines = text.split(/\r?\n/);
-        let paragraphLines = [];
-        let currentList = null;
-
-        function flushParagraph() {
-            if (paragraphLines.length === 0) {
-                return;
-            }
-            const paragraph = document.createElement("p");
-            appendFormattedText(paragraph, paragraphLines.join(" "));
-            fragment.append(paragraph);
-            paragraphLines = [];
-        }
-
-        function flushList() {
-            if (!currentList) {
-                return;
-            }
-            fragment.append(currentList);
-            currentList = null;
-        }
-
-        for (const rawLine of lines) {
-            const line = rawLine.trim();
-            if (!line) {
-                flushParagraph();
-                flushList();
-                continue;
-            }
-
-            if (/^(?:•|-|\*)\s+/.test(line)) {
-                flushParagraph();
-                if (!currentList) {
-                    currentList = element("ul", "project-description-list");
-                }
-                const listItem = document.createElement("li");
-                appendFormattedText(listItem, line.replace(/^(?:•|-|\*)\s+/, ""));
-                currentList.append(listItem);
-                continue;
-            }
-
-            flushList();
-            paragraphLines.push(line);
-        }
-
-        flushParagraph();
-        flushList();
-        return fragment;
+        return list;
     }
 
     function validateProjects(data) {
@@ -105,7 +48,13 @@
                 !Array.isArray(project.platforms) ||
                 !project.platforms.every((item) => typeof item === "string") ||
                 typeof project.cardSummary !== "string" ||
-                typeof project.description !== "string" ||
+                typeof project.intro !== "string" ||
+                !Array.isArray(project.features) ||
+                !project.features.every((feature) =>
+                    feature &&
+                    typeof feature.text === "string" &&
+                    (feature.title === undefined || typeof feature.title === "string")
+                ) ||
                 !Array.isArray(project.images) ||
                 !Array.isArray(project.technologies) ||
                 !project.technologies.every((item) => typeof item === "string") ||
@@ -116,16 +65,8 @@
 
             ids.add(project.id);
 
-            for (const image of project.images) {
-                if (
-                    !image ||
-                    typeof image.src !== "string" ||
-                    typeof image.suggestedPath !== "string" ||
-                    typeof image.alt !== "string" ||
-                    typeof image.caption !== "string"
-                ) {
-                    throw new Error(`Invalid screenshot entry for "${project.id}".`);
-                }
+            if (!project.images.every((image) => typeof image === "string" && image.trim())) {
+                throw new Error(`Invalid screenshot path for "${project.id}".`);
             }
 
             for (const link of project.links) {
@@ -154,11 +95,7 @@
 
     function showLoadError(container, error) {
         console.error("Could not load project content.", error);
-        const message = element(
-            "p",
-            "content-error",
-            "Could not load project content. Check assets/data/projects.json and open the website via a local web server, for example with \"python -m http.server\"."
-        );
+        const message = element("p", "content-error", "Could not load project content. Please try again later.");
         message.setAttribute("role", "alert");
         container.replaceChildren(message);
     }
@@ -189,37 +126,32 @@
         projectGrid.replaceChildren(cards);
     }
 
-    function createScreenshotFigure(imageData) {
+    function createScreenshotFigure(src, projectTitle, number) {
         const figure = element("figure", "screenshot-slot");
         const image = element("img", "");
-        image.alt = imageData.alt;
+        image.alt = `${projectTitle} screenshot ${number}`;
 
         const placeholder = element("div", "screenshot-placeholder");
         placeholder.setAttribute("role", "img");
-        placeholder.setAttribute("aria-label", `Screenshot placeholder: ${imageData.alt}`);
-        const placeholderLabel = element("span", "", "No screenshot");
+        placeholder.setAttribute("aria-label", `Screenshot placeholder: ${image.alt}`);
+        const placeholderLabel = element("span", "", "Loading screenshot …");
         placeholder.append(placeholderLabel);
 
-        if (imageData.src) {
-            image.hidden = true;
-            image.addEventListener("load", () => {
-                image.hidden = false;
-                placeholder.hidden = true;
-            }, { once: true });
-            image.addEventListener("error", () => {
-                image.hidden = true;
-                placeholderLabel.textContent = "Screenshot failed to load";
-            }, { once: true });
-            image.src = imageData.src;
-        } else {
-            image.hidden = true;
-        }
+        image.hidden = true;
+        image.addEventListener("load", () => {
+            image.hidden = false;
+            placeholder.hidden = true;
+        }, { once: true });
+        image.addEventListener("error", () => {
+            placeholderLabel.textContent = "Screenshot failed to load";
+        }, { once: true });
+        image.src = src;
 
-        figure.append(image, placeholder, element("figcaption", "", imageData.caption));
+        figure.append(image, placeholder, element("figcaption", "", `${projectTitle} – Screenshot ${number}`));
         return figure;
     }
 
-    function renderGallery(images) {
+    function renderGallery(images, projectTitle) {
         if (images.length === 0) {
             return null;
         }
@@ -233,7 +165,7 @@
 
         if (images.length === 1) {
             const grid = element("div", "gallery-grid");
-            grid.append(createScreenshotFigure(images[0]));
+            grid.append(createScreenshotFigure(images[0], projectTitle, 1));
             section.append(heading, grid);
             return section;
         }
@@ -270,9 +202,9 @@
         const dots = element("div", "carousel-dots");
         const dotButtons = [];
 
-        images.forEach((imageData, index) => {
+        images.forEach((src, index) => {
             const slide = element("div", "carousel-slide");
-            slide.append(createScreenshotFigure(imageData));
+            slide.append(createScreenshotFigure(src, projectTitle, index + 1));
             track.append(slide);
 
             const dot = element("button", "carousel-dot");
@@ -339,7 +271,7 @@
             const message = element("p", "content-error", "This project could not be found.");
             message.setAttribute("role", "alert");
             const link = element("a", "", "Back to projects");
-            link.href = "../projects.html";
+            link.href = "projects.html";
             message.append(" ", link);
             projectDetail.replaceChildren(message);
             return;
@@ -356,10 +288,6 @@
                 })
                 .catch(() => { });
         }
-        const metaDescription = document.querySelector('meta[name="description"]');
-        if (metaDescription) {
-            metaDescription.content = project.cardSummary;
-        }
 
         const detail = document.createDocumentFragment();
         const intro = element("header", "detail-intro");
@@ -372,7 +300,11 @@
         description.setAttribute("aria-labelledby", "description-title");
         const descriptionHeading = element("h2", "", "Project Description");
         descriptionHeading.id = "description-title";
-        description.append(descriptionHeading, renderDescription(project.description));
+        description.append(
+            descriptionHeading,
+            element("p", "", project.intro),
+            renderFeatureList(project.features)
+        );
 
         const content = element("div", "detail-content");
         const supporting = element("aside", "detail-sidebar");
@@ -399,7 +331,7 @@
         }
 
         detail.append(intro);
-        const gallery = renderGallery(project.images);
+        const gallery = renderGallery(project.images, project.title);
         if (gallery) {
             detail.append(gallery);
         }

@@ -25,7 +25,7 @@
             !isNonEmptyString(data.initials) ||
             !isNonEmptyString(data.role)
         ) {
-            throw new Error("site.json is missing required top-level fields (name, initials, role, description).");
+            throw new Error("site.json is missing required top-level fields (name, initials, role).");
         }
 
         if (!data.navigation || !isNonEmptyString(data.navigation.home) || !isNonEmptyString(data.navigation.projects)) {
@@ -101,28 +101,18 @@
 
     function applyMeta(site) {
         const page = dataScript.dataset.sitePage || "home";
-        const metaDescription = document.querySelector('meta[name="description"]');
 
         if (page === "home") {
             document.title = `${site.name} — ${site.role}`;
-            if (metaDescription) {
-                metaDescription.content = `${site.name} — ${site.description}`;
-            }
         } else if (page === "projects") {
             const projectsPage = site.pages && site.pages.projects;
             const title = (projectsPage && projectsPage.title) || site.navigation.projects;
             document.title = `${title} — ${site.name}`;
-            if (metaDescription && projectsPage && projectsPage.metaDescription) {
-                metaDescription.content = projectsPage.metaDescription;
-            }
         } else if (page === "detail") {
             const detailPage = site.pages && site.pages.detail;
             if (!document.title || document.title.startsWith("Project —")) {
                 const title = (detailPage && detailPage.title) || "Project";
                 document.title = `${title} — ${site.name}`;
-            }
-            if (metaDescription && detailPage && detailPage.metaDescription && !new URLSearchParams(window.location.search).get("id")) {
-                metaDescription.content = detailPage.metaDescription;
             }
         }
     }
@@ -141,7 +131,6 @@
 
     function applyHomeContent(site) {
         setMultilineText("[data-site-hero-headline]", site.hero.headline);
-        setText("[data-site-description]", site.description);
 
         setText("[data-site-profile-heading]", site.profile.heading);
         setText("[data-site-profile-headline]", site.profile.headline);

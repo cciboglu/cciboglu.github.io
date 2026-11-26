@@ -76,7 +76,6 @@ a:focus-visible {
 h1,
 h2,
 h3,
-h4,
 p {
     margin: 0;
 }
@@ -190,10 +189,6 @@ main,
 }
 
 .home-intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(240px, 390px);
-    align-items: end;
-    gap: 42px;
     padding: 52px 0 32px;
 }
 
@@ -202,13 +197,6 @@ main,
     font-size: clamp(44px, 7vw, 76px);
     line-height: 0.94;
     letter-spacing: -0.04em;
-}
-
-.home-intro p {
-    max-width: 38ch;
-    color: var(--muted);
-    font-size: 18px;
-    line-height: 1.45;
 }
 
 .home-grid {
@@ -230,7 +218,6 @@ main,
 .panel-heading {
     display: flex;
     align-items: center;
-    justify-content: flex-start;
     gap: 16px;
     padding-bottom: 12px;
     border-bottom: 1px solid var(--line-soft);
@@ -279,16 +266,6 @@ main,
     font-size: 15px;
 }
 
-.contact-card .contact-email {
-    width: fit-content;
-    margin-top: auto;
-    padding-top: 20px;
-    color: var(--signal);
-    font-size: clamp(18px, 2.2vw, 23px);
-    font-weight: 700;
-    overflow-wrap: anywhere;
-}
-
 .contact-card .home-card-copy {
     max-width: 38ch;
 }
@@ -303,23 +280,6 @@ main,
 .profile-links .btn {
     width: 100%;
     justify-content: flex-start;
-}
-
-.section-heading {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 20px;
-    margin: 12px 0 14px;
-}
-
-.section-heading h2 {
-    font-size: 18px;
-}
-
-.section-heading p {
-    color: var(--muted);
-    font-size: 13px;
 }
 
 .project-grid {
@@ -359,7 +319,6 @@ main,
     gap: 14px;
 }
 
-.project-stack,
 .project-card-action {
     font-size: 12px;
     letter-spacing: 0.04em;
@@ -369,7 +328,6 @@ main,
 .project-platforms {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-start;
     gap: 6px;
 }
 
@@ -413,16 +371,6 @@ main,
 .detail-intro {
     padding: 18px 0 28px;
     border-bottom: 1px solid var(--line);
-}
-
-.detail-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 20px;
-    color: var(--muted);
-    font-size: 13px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
 }
 
 .detail-intro h1 {
@@ -688,16 +636,7 @@ main,
     font-size: 12px;
 }
 
-.site-footer a {
-    color: var(--muted);
-}
-
 @media (max-width: 900px) {
-    .home-intro {
-        grid-template-columns: minmax(0, 1fr) minmax(220px, 330px);
-        gap: 24px;
-    }
-
     .detail-content {
         grid-template-columns: 1fr;
         gap: 26px;
@@ -725,8 +664,6 @@ main,
     }
 
     .home-intro {
-        grid-template-columns: 1fr;
-        gap: 14px;
         padding: 36px 0 24px;
     }
 
@@ -734,19 +671,10 @@ main,
         font-size: clamp(44px, 12vw, 60px);
     }
 
-    .home-intro p {
-        font-size: 16px;
-    }
-
     .home-grid,
     .project-grid,
     .gallery-grid {
         grid-template-columns: 1fr;
-    }
-
-    .project-gallery-heading,
-    .gallery-carousel {
-        max-width: 100%;
     }
 
     .home-card {
@@ -822,10 +750,6 @@ main,
         font-size: 14px;
     }
 
-    .header-nav {
-        gap: 6px;
-    }
-
     .header-nav .btn {
         padding-inline: 10px;
     }
@@ -835,10 +759,6 @@ main,
         align-items: start;
         flex-direction: column;
         gap: 7px;
-    }
-
-    .project-platforms {
-        justify-content: flex-start;
     }
 
     .project-card-action {
