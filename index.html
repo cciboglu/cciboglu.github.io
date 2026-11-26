@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080b0b">
+    <meta name="description" content="">
+    <title></title>
+    <link rel="stylesheet" href="assets/css/portfolio.css">
+</head>
+
+<body>
+    <header class="site-header" id="start">
+        <a class="wordmark" href="index.html" aria-label="" data-site-wordmark>
+            <span class="wordmark-initials" data-site-initials></span>
+            <span class="wordmark-name" data-site-name></span>
+        </a>
+        <nav class="header-nav" aria-label="Main navigation">
+            <a class="btn" href="index.html" aria-current="page" data-site-nav-home></a>
+            <a class="btn" href="projects.html" data-site-nav-projects></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="home-intro" aria-labelledby="page-title">
+            <h1 id="page-title" data-site-hero-headline></h1>
+        </section>
+
+        <section class="home-grid" aria-label="Profile and Contact">
+            <article class="home-card">
+                <div class="panel-heading">
+                    <h2 data-site-profile-heading></h2>
+                </div>
+                <h3 data-site-profile-headline></h3>
+                <p class="home-card-copy" data-site-profile-description></p>
+                <dl class="profile-facts" data-site-profile-facts></dl>
+            </article>
+
+            <section class="home-card contact-card" id="contact" aria-labelledby="contact-title">
+                <div class="panel-heading">
+                    <h2 id="contact-title" data-site-contact-heading></h2>
+                </div>
+                <h3 data-site-contact-headline></h3>
+                <p class="home-card-copy" data-site-contact-description></p>
+                <div class="profile-links" data-site-links></div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span data-site-footer></span>
+    </footer>
+
+    <script src="assets/js/site.js" data-site-url="assets/data/site.json" data-site-page="home" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080b0b">
+    <meta name="description" content="">
+    <title></title>
+    <link rel="stylesheet" href="assets/css/portfolio.css">
+</head>
+
+<body>
+    <header class="site-header" id="start">
+        <a class="wordmark" href="index.html" aria-label="" data-site-wordmark>
+            <span class="wordmark-initials" data-site-initials></span>
+            <span class="wordmark-name" data-site-name></span>
+        </a>
+        <nav class="header-nav" aria-label="Main navigation">
+            <a class="btn" href="index.html" data-site-nav-home></a>
+            <a class="btn" href="projects.html" aria-current="page" data-site-nav-projects></a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-intro" aria-labelledby="page-title">
+            <div>
+                <h1 id="page-title" data-site-projects-title></h1>
+                <p data-site-projects-description></p>
+            </div>
+        </section>
+
+        <section aria-label="Project overview">
+            <div class="project-grid" data-project-grid aria-live="polite">
+                <p class="content-status" role="status">Loading projects …</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <span data-site-footer></span>
+    </footer>
+
+    <script src="assets/js/site.js" data-site-url="assets/data/site.json" data-site-page="projects" defer></script>
+    <script src="assets/js/projects.js" data-projects-url="assets/data/projects.json" defer></script>
+</body>
+
+</html>
