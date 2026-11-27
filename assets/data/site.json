@@ -6,12 +6,8 @@
     "home": "Home",
     "projects": "Projects"
   },
-  "hero": {
-    "headline": "Student & Developer."
-  },
   "profile": {
     "heading": "Profile",
-    "headline": "Apps and GenAI.",
     "description": "I am a master’s student in Robotics, Cognition, Intelligence at TUM with experience on software development and Generative AI. I have a keen interest in autonomous driving, machine learning and app development.",
     "facts": [
       {
@@ -26,8 +22,7 @@
   },
   "contact": {
     "heading": "Contact",
-    "headline": "Find me online.",
-    "description": "Check out my profile, code and AI models."
+    "description": "Browse my code, AI models, and developer profiles."
   },
   "links": [
     {
@@ -48,6 +43,9 @@
     }
   ],
   "pages": {
+    "home": {
+      "description": "Portfolio of Caner Ciboglu, Student & Software Developer."
+    },
     "projects": {
       "title": "Projects",
       "description": "Explore selected projects."

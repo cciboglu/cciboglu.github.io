@@ -240,6 +240,12 @@ main,
     letter-spacing: -0.04em;
 }
 
+.home-intro-role {
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: clamp(20px, 3vw, 28px);
+}
+
 .home-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -266,22 +272,15 @@ main,
 
 .panel-heading h2 {
     color: var(--signal);
-    font-size: 12px;
+    font-size: 20px;
     font-weight: 700;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
-}
-
-.home-card h3 {
-    max-width: 24ch;
-    margin-top: 20px;
-    font-size: 32px;
-    line-height: 1.05;
 }
 
 .home-card-copy {
     max-width: 54ch;
-    margin-top: 10px;
+    margin-top: 20px;
     color: var(--muted);
     font-size: 17px;
 }
@@ -307,15 +306,11 @@ main,
     font-size: 15px;
 }
 
-.contact-card .home-card-copy {
-    max-width: 38ch;
-}
-
 .profile-links {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-    margin-top: 16px;
+    margin-top: 20px;
 }
 
 .profile-links .btn {
@@ -725,10 +720,6 @@ main,
     .home-card {
         min-height: 250px;
         padding: 17px;
-    }
-
-    .home-card h3 {
-        font-size: 28px;
     }
 
     .page-intro {

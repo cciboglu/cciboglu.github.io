@@ -32,14 +32,9 @@
             throw new Error("site.json is missing valid navigation labels.");
         }
 
-        if (!data.hero || !isNonEmptyString(data.hero.headline)) {
-            throw new Error("site.json is missing hero.headline.");
-        }
-
         if (
             !data.profile ||
             !isNonEmptyString(data.profile.heading) ||
-            !isNonEmptyString(data.profile.headline) ||
             !isNonEmptyString(data.profile.description) ||
             !Array.isArray(data.profile.facts)
         ) {
@@ -55,7 +50,6 @@
         if (
             !data.contact ||
             !isNonEmptyString(data.contact.heading) ||
-            !isNonEmptyString(data.contact.headline) ||
             !isNonEmptyString(data.contact.description)
         ) {
             throw new Error("site.json has invalid contact fields.");
@@ -82,28 +76,17 @@
         }
     }
 
-    function setMultilineText(selector, value) {
-        const node = document.querySelector(selector);
-        if (!node || typeof value !== "string") {
-            return;
-        }
-
-        const lines = value.split(/\r?\n/);
-        const fragment = document.createDocumentFragment();
-        lines.forEach((line, index) => {
-            if (index > 0) {
-                fragment.append(document.createElement("br"));
-            }
-            fragment.append(document.createTextNode(line));
-        });
-        node.replaceChildren(fragment);
-    }
-
     function applyMeta(site) {
         const page = dataScript.dataset.sitePage || "home";
 
         if (page === "home") {
             document.title = `${site.name} — ${site.role}`;
+
+            const description = site.pages && site.pages.home && site.pages.home.description;
+            const descriptionMeta = document.querySelector('meta[name="description"]');
+            if (descriptionMeta && isNonEmptyString(description)) {
+                descriptionMeta.setAttribute("content", description);
+            }
         } else if (page === "projects") {
             const projectsPage = site.pages && site.pages.projects;
             const title = (projectsPage && projectsPage.title) || site.navigation.projects;
@@ -130,10 +113,10 @@
     }
 
     function applyHomeContent(site) {
-        setMultilineText("[data-site-hero-headline]", site.hero.headline);
+        setText("[data-site-hero-name]", site.name);
+        setText("[data-site-hero-role]", site.role);
 
         setText("[data-site-profile-heading]", site.profile.heading);
-        setText("[data-site-profile-headline]", site.profile.headline);
         setText("[data-site-profile-description]", site.profile.description);
 
         const factsList = document.querySelector("[data-site-profile-facts]");
@@ -151,9 +134,7 @@
         }
 
         setText("[data-site-contact-heading]", site.contact.heading);
-        setText("[data-site-contact-headline]", site.contact.headline);
         setText("[data-site-contact-description]", site.contact.description);
-
 
         const linksContainer = document.querySelector("[data-site-links]");
         if (linksContainer) {
