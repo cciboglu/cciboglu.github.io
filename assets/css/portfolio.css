@@ -29,11 +29,12 @@
     --quiet: #8a8a8a;
     --signal: #0bbbe8;
     --signal-dim: #0a8fb2;
-    --btn-top: #1d1d1d;
-    --btn-bottom: #080808;
-    --btn-well-top: #121212;
+    --btn-top: #262626;
+    --btn-bottom: #0c0c0c;
+    --btn-well-top: #1a1a1a;
     --btn-well-bottom: #000000;
-    --btn-sheen: rgba(255, 255, 255, 0.12);
+    --btn-sheen: rgba(255, 255, 255, 0.16);
+    --btn-glow: rgba(255, 255, 255, 0.10);
     --btn-line: #4a4a4a;
     --press-top: #2a8fd0;
     --press-bottom: #1a6fae;
@@ -45,6 +46,7 @@
     --statusbar-text: #ffffff;
     --radius-card: 44px;
     --radius-control: 18px;
+    --radius-sheet: 12px;
     --measure: 72rem;
 }
 
@@ -65,12 +67,42 @@
     --btn-well-top: #f2f2f2;
     --btn-well-bottom: #e2e2e2;
     --btn-sheen: rgba(255, 255, 255, 0.9);
+    --btn-glow: rgba(255, 255, 255, 0.6);
     --btn-line: #b4b4b4;
     --btn-shadow: rgba(0, 0, 0, 0.12);
     --card-top: #f7f7f7;
     --card-line: #dddddd;
     --statusbar-bg: #000000;
     --statusbar-text: #ffffff;
+}
+
+/* Accent colors, chosen with the swatch button. Cyan is the default above. */
+:root[data-accent="magenta"] {
+    --signal: #ff3d9a;
+    --signal-dim: #c2207a;
+    --press-top: #e0287f;
+    --press-bottom: #b0125c;
+    --press-line: #8f0e4a;
+}
+
+:root[data-accent="lime"] {
+    --signal: #7ad63a;
+    --signal-dim: #4f9a1f;
+    --press-top: #4ea82a;
+    --press-bottom: #2d7a14;
+    --press-line: #236311;
+}
+
+:root[data-theme="light"][data-accent="magenta"] {
+    --signal: #c0156b;
+    --signal-dim: #e0569a;
+    --panel-hover: #fcebf3;
+}
+
+:root[data-theme="light"][data-accent="lime"] {
+    --signal: #2b7512;
+    --signal-dim: #5fae2e;
+    --panel-hover: #eef8e6;
 }
 
 *,
@@ -148,6 +180,29 @@ p {
     font-variant-numeric: tabular-nums;
 }
 
+/* Harmattan look: the app sheet below the black status bar has rounded top
+   corners, so black shows in the two corners. The pieces stick with the bar,
+   so the corners stay while the page scrolls under them. */
+.statusbar::before,
+.statusbar::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    width: var(--radius-sheet);
+    height: var(--radius-sheet);
+    pointer-events: none;
+}
+
+.statusbar::before {
+    left: 0;
+    background: radial-gradient(circle at 100% 100%, transparent calc(var(--radius-sheet) - 0.5px), var(--statusbar-bg) var(--radius-sheet));
+}
+
+.statusbar::after {
+    right: 0;
+    background: radial-gradient(circle at 0 100%, transparent calc(var(--radius-sheet) - 0.5px), var(--statusbar-bg) var(--radius-sheet));
+}
+
 .statusbar-icons {
     display: flex;
     align-items: center;
@@ -204,7 +259,10 @@ main,
     border: 1px solid var(--btn-line);
     border-radius: var(--radius-control);
     color: var(--text);
-    background: linear-gradient(180deg, var(--btn-top), var(--btn-bottom));
+    /* Harmattan sheen: a soft white haze over the upper half, fading downward. */
+    background:
+        radial-gradient(120% 75% at 50% 0%, var(--btn-glow), transparent 70%),
+        linear-gradient(180deg, var(--btn-top), var(--btn-bottom));
     box-shadow: inset 0 1px 0 var(--btn-sheen), 0 1px 2px var(--btn-shadow);
     font-size: 14px;
     font-weight: 700;
@@ -218,7 +276,9 @@ main,
 .btn[aria-current="page"] {
     border-color: var(--press-line);
     color: #ffffff;
-    background: linear-gradient(180deg, var(--press-top), var(--press-bottom));
+    background:
+        radial-gradient(120% 75% at 50% 0%, rgba(255, 255, 255, 0.18), transparent 70%),
+        linear-gradient(180deg, var(--press-top), var(--press-bottom));
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
@@ -251,7 +311,9 @@ main,
 }
 
 .btn--well {
-    background: linear-gradient(180deg, var(--btn-well-top), var(--btn-well-bottom));
+    background:
+        radial-gradient(120% 75% at 50% 0%, var(--btn-glow), transparent 70%),
+        linear-gradient(180deg, var(--btn-well-top), var(--btn-well-bottom));
 }
 
 .btn-icon {
@@ -271,6 +333,19 @@ main,
 .theme-toggle {
     width: 42px;
     padding: 0;
+}
+
+.accent-toggle {
+    width: 42px;
+    padding: 0;
+}
+
+.accent-swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--signal);
+    box-shadow: 0 0 0 2px var(--page), 0 0 0 3px var(--btn-line);
 }
 
 .theme-icon {

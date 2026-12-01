@@ -24,6 +24,68 @@
 
     let chosenTheme = readStoredTheme();
 
+    // Accent colors after the Nokia N9 shells. The first one is the default.
+    const accentKey = "accent";
+    const accents = [
+        { id: "cyan", name: "Cyan" },
+        { id: "magenta", name: "Magenta" },
+        { id: "lime", name: "Lime" },
+    ];
+
+    function readStoredAccent() {
+        try {
+            const value = window.localStorage.getItem(accentKey);
+            return accents.some((accent) => accent.id === value) ? value : accents[0].id;
+        } catch {
+            return accents[0].id;
+        }
+    }
+
+    function applyAccent(id) {
+        if (id === accents[0].id) {
+            delete root.dataset.accent;
+        } else {
+            root.dataset.accent = id;
+        }
+
+        const toggle = document.querySelector("[data-accent-toggle]");
+        if (toggle) {
+            const index = accents.findIndex((accent) => accent.id === id);
+            const next = accents[(index + 1) % accents.length];
+            const label = `Accent color: ${accents[index].name}. Switch to ${next.name}`;
+            toggle.setAttribute("aria-label", label);
+            toggle.title = label;
+        }
+    }
+
+    applyAccent(readStoredAccent());
+
+    function mountAccentToggle() {
+        const themeToggle = document.querySelector("[data-theme-toggle]");
+        if (!themeToggle) return;
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "btn accent-toggle";
+        button.dataset.accentToggle = "";
+        button.innerHTML = '<span class="accent-swatch" aria-hidden="true"></span>';
+        themeToggle.before(button);
+
+        button.addEventListener("click", () => {
+            const current = root.dataset.accent || accents[0].id;
+            const index = accents.findIndex((accent) => accent.id === current);
+            const next = accents[(index + 1) % accents.length].id;
+            try {
+                window.localStorage.setItem(accentKey, next);
+            } catch {
+                // The choice then only lasts until the page is left.
+            }
+            applyAccent(next);
+        });
+
+        applyAccent(root.dataset.accent || accents[0].id);
+    }
+
     function applyTheme() {
         const theme = chosenTheme || (systemLight.matches ? "light" : "dark");
         root.dataset.theme = theme;
@@ -48,6 +110,7 @@
     function syncStoredTheme() {
         chosenTheme = readStoredTheme() || chosenTheme;
         applyTheme();
+        applyAccent(readStoredAccent());
     }
 
     function mountStatusbar() {
@@ -77,6 +140,7 @@
         // The stylesheet and the button are guaranteed to be available now.
         applyTheme();
         mountStatusbar();
+        mountAccentToggle();
 
         document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
             chosenTheme = root.dataset.theme === "light" ? "dark" : "light";
