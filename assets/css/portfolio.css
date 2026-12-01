@@ -1,14 +1,14 @@
 @font-face {
-    font-family: "Barlow Semi Condensed";
-    src: url("../fonts/barlow-semi-condensed-400-latin.woff2") format("woff2");
+    font-family: "Ubuntu";
+    src: url("../fonts/ubuntu-400-latin.woff2") format("woff2");
     font-style: normal;
     font-weight: 400;
     font-display: swap;
 }
 
 @font-face {
-    font-family: "Barlow Semi Condensed";
-    src: url("../fonts/barlow-semi-condensed-700-latin.woff2") format("woff2");
+    font-family: "Ubuntu";
+    src: url("../fonts/ubuntu-700-latin.woff2") format("woff2");
     font-style: normal;
     font-weight: 700;
     font-display: swap;
@@ -16,42 +16,79 @@
 
 :root {
     color-scheme: dark;
-    font-family: "Barlow Semi Condensed", "Segoe UI", sans-serif;
+    font-family: "Ubuntu", "Segoe UI", sans-serif;
     font-synthesis: none;
     text-rendering: optimizeLegibility;
-    --page: #080b0b;
-    --panel: #111716;
-    --line: #35413a;
-    --line-soft: #27312c;
-    --text: #edf2eb;
-    --muted: #a4afa6;
-    --quiet: #839087;
-    --signal: #7dd3fc;
-    --signal-dim: #5390ac;
-    --panel-hover: #141c18;
-    --page-dot: #17201b;
+    --page: #000000;
+    --panel: #0d0d0d;
+    --panel-hover: #161616;
+    --line: #2e2e2e;
+    --line-soft: #222222;
+    --text: #ffffff;
+    --muted: #a6a6a6;
+    --quiet: #8a8a8a;
+    --signal: #0bbbe8;
+    --signal-dim: #0a8fb2;
+    --btn-top: #1d1d1d;
+    --btn-bottom: #080808;
+    --btn-well-top: #121212;
+    --btn-well-bottom: #000000;
+    --btn-sheen: rgba(255, 255, 255, 0.12);
+    --btn-line: #4a4a4a;
+    --press-top: #2a8fd0;
+    --press-bottom: #1a6fae;
+    --press-line: #155d93;
+    --btn-shadow: rgba(0, 0, 0, 0.6);
+    --card-top: #141414;
+    --card-line: #1f1f1f;
+    --statusbar-bg: #000000;
+    --statusbar-text: #ffffff;
+    --radius-card: 44px;
+    --radius-control: 18px;
     --measure: 72rem;
 }
 
 :root[data-theme="light"] {
     color-scheme: light;
-    --page: #f6f8fa;
-    --panel: #ffffff;
-    --line: #c3ccd5;
-    --line-soft: #dbe1e7;
-    --text: #17202a;
-    --muted: #47535f;
-    --quiet: #5d6975;
-    --signal: #0369a1;
-    --signal-dim: #5b93b5;
-    --panel-hover: #eef6fb;
-    --page-dot: #d5dde5;
+    --page: #ffffff;
+    --panel: #f2f2f2;
+    --panel-hover: #e9f7fc;
+    --line: #d0d0d0;
+    --line-soft: #e0e0e0;
+    --text: #171717;
+    --muted: #4a4a4a;
+    --quiet: #5a5a5a;
+    --signal: #0077a8;
+    --signal-dim: #2f9dc7;
+    --btn-top: #fdfdfd;
+    --btn-bottom: #e9e9e9;
+    --btn-well-top: #f2f2f2;
+    --btn-well-bottom: #e2e2e2;
+    --btn-sheen: rgba(255, 255, 255, 0.9);
+    --btn-line: #b4b4b4;
+    --btn-shadow: rgba(0, 0, 0, 0.12);
+    --card-top: #f7f7f7;
+    --card-line: #dddddd;
+    --statusbar-bg: #000000;
+    --statusbar-text: #ffffff;
 }
 
 *,
 *::before,
 *::after {
     box-sizing: border-box;
+}
+
+/* Real squircle corners where supported; plain rounded corners otherwise. */
+.btn,
+.home-card,
+.project-card,
+.content-error,
+.screenshot-placeholder,
+.screenshot-slot img,
+.tech-chip,
+.carousel-dot {
+    corner-shape: squircle;
 }
 
 html {
@@ -65,8 +102,6 @@ body {
     margin: 0;
     color: var(--text);
     background-color: var(--page);
-    background-image: radial-gradient(var(--page-dot) 0.6px, transparent 0.6px);
-    background-size: 24px 24px;
     font-size: 16px;
     line-height: 1.5;
 }
@@ -95,6 +130,34 @@ h2,
 h3,
 p {
     margin: 0;
+}
+
+.statusbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 max(16px, calc((100% - var(--measure)) / 2));
+    color: var(--statusbar-text);
+    background: var(--statusbar-bg);
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.statusbar-icons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.statusbar svg {
+    width: 18px;
+    height: 13px;
+    fill: currentColor;
 }
 
 .site-header,
@@ -138,22 +201,48 @@ main,
     justify-content: center;
     gap: 10px;
     padding: 0 14px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--btn-line);
+    border-radius: var(--radius-control);
     color: var(--text);
-    background: var(--panel);
+    background: linear-gradient(180deg, var(--btn-top), var(--btn-bottom));
+    box-shadow: inset 0 1px 0 var(--btn-sheen), 0 1px 2px var(--btn-shadow);
     font-size: 14px;
     font-weight: 700;
     line-height: 1;
     text-decoration: none;
     cursor: pointer;
-    transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+    transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
 }
 
-.btn:hover,
+/* Selected button: raised MeeGo blue with white text. */
 .btn[aria-current="page"] {
-    border-color: var(--signal);
-    color: var(--page);
-    background: var(--signal);
+    border-color: var(--press-line);
+    color: #ffffff;
+    background: linear-gradient(180deg, var(--press-top), var(--press-bottom));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* Hover and click: the button sinks in and fills with the same blue. */
+@media (hover: hover) {
+    .btn:hover {
+        border-color: var(--press-line);
+        color: #ffffff;
+        background: linear-gradient(180deg, var(--press-bottom), var(--press-top));
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+    }
+}
+
+.btn:active {
+    border-color: var(--press-line);
+    color: #ffffff;
+    background: linear-gradient(180deg, var(--press-bottom), var(--press-bottom));
+    box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.45);
+}
+
+.btn[aria-current="page"] .btn-icon,
+.btn:hover .btn-icon,
+.btn:active .btn-icon {
+    color: #ffffff;
 }
 
 .btn:focus-visible {
@@ -162,7 +251,7 @@ main,
 }
 
 .btn--well {
-    background: var(--page);
+    background: linear-gradient(180deg, var(--btn-well-top), var(--btn-well-bottom));
 }
 
 .btn-icon {
@@ -172,9 +261,6 @@ main,
     transition: color 140ms ease;
 }
 
-.btn:hover .btn-icon {
-    color: var(--page);
-}
 
 .header-nav {
     display: flex;
@@ -257,9 +343,10 @@ main,
     min-height: 270px;
     display: flex;
     flex-direction: column;
-    padding: 20px;
-    border: 1px solid var(--line);
-    background: var(--panel);
+    padding: 26px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--card-line);
+    background: linear-gradient(180deg, var(--card-top), var(--panel) 120px);
 }
 
 .panel-heading {
@@ -329,18 +416,23 @@ main,
     min-height: 250px;
     display: flex;
     flex-direction: column;
-    padding: 20px;
-    border: 1px solid var(--line);
-    background: var(--panel);
+    padding: 26px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--card-line);
+    background: linear-gradient(180deg, var(--card-top), var(--panel) 120px);
     color: var(--text);
     text-decoration: none;
-    transition: border-color 160ms ease-out, background-color 160ms ease-out;
+    transition: background-color 160ms ease-out, box-shadow 160ms ease-out, transform 160ms ease-out;
 }
 
 .project-card:hover {
-    border-color: var(--signal-dim);
-    background-color: var(--panel-hover);
+    background: var(--panel-hover);
+    box-shadow: inset 0 0 0 1px var(--signal-dim);
     color: var(--text);
+}
+
+.project-card:hover h2 {
+    color: var(--signal);
 }
 
 .project-card:focus-visible {
@@ -367,8 +459,9 @@ main,
     gap: 6px;
 }
 
-.tech-chip--compact {
+.tech-chip.tech-chip--compact {
     padding: 3px 8px;
+    border-radius: 11px;
     font-size: 11px;
     letter-spacing: 0.03em;
 }
@@ -528,6 +621,7 @@ main,
     max-height: 50vh;
     width: auto;
     height: auto;
+    border-radius: var(--radius-card);
 }
 
 .screenshot-slot img[hidden] {
@@ -542,7 +636,8 @@ main,
     align-items: center;
     justify-content: center;
     padding: 16px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-card);
     background: var(--panel);
     color: var(--quiet);
     font-size: 13px;
@@ -609,7 +704,7 @@ main,
 
 .project-description strong {
     color: var(--text);
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .tech-stack {
@@ -625,9 +720,10 @@ main,
     display: inline-flex;
     align-items: center;
     padding: 5px 10px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line-soft);
+    border-radius: 14px;
     color: var(--text);
-    background: var(--panel);
+    background: var(--page);
     font-size: 13px;
     line-height: 1.25;
 }
@@ -652,7 +748,8 @@ main,
 
 .content-error {
     padding: 16px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--radius-card);
     color: var(--text);
     background: var(--panel);
 }
